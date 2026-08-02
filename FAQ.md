@@ -14,12 +14,12 @@
 
 ## Which file do I download?
 
-Prefer either official channel (same GitHub Latest zip under the hood):
+Use either official channel (both resolve the same GitHub Latest zip):
 
 - **Official site:** https://www.operationlockedin.com/bastion/download  
 - **GitHub Releases:** https://github.com/jjames06/bastion-hardening/releases/latest  
 
-See [Discussions #17](https://github.com/jjames06/bastion-hardening/discussions/17). Prefer those over random re-uploads.
+See [Discussions #17](https://github.com/jjames06/bastion-hardening/discussions/17). Avoid re-uploads from chat or third parties.
 
 ## Where is the product website?
 
@@ -34,14 +34,15 @@ Deleting that folder does **not** un-harden Windows or remove browser enterprise
 
 ## Does Bastion enable Encrypted Client Hello (ECH) by default?
 
-**Never.** ECH is a separate Yes/No under browser **Strict** for installed Firefox/Chrome/Brave only. Detail: [docs/BROWSER-POLICIES-AND-ECH.md](https://github.com/jjames06/bastion-hardening/blob/main/docs/BROWSER-POLICIES-AND-ECH.md).
+**Never.** ECH is a separate Yes/No choice under browser **Strict**, and only for installed Firefox, Chrome, or Brave. For full detail, see [docs/BROWSER-POLICIES-AND-ECH.md](https://github.com/jjames06/bastion-hardening/blob/main/docs/BROWSER-POLICIES-AND-ECH.md).
 
 ## How do I undo changes?
 
 | Goal | Path |
 |------|------|
 | Targeted fix | Main menu **9** Recovery hubs - [Recovery cookbook](Recovery-cookbook) |
-| Last Apply tracked services/firewall | Recovery **→ 1** Undo (partial by design) |
+| Last Apply tracked services/firewall/DNS snapshot/RDP prior | Recovery **→ 1** Undo (partial by design) |
+| Prior DNS after Bastion public resolvers | Recovery **→ 3 Network → 4** Restore snapshot, or **3** DHCP reset |
 | Browser policies | Menu **6** or Recovery **→ 4** → that browser → **Default** |
 | Full rollback | System Restore (menu **13** / **R**, or Safe Mode) |
 
@@ -52,24 +53,31 @@ Follow [Games and StrictHandle](Games-and-StrictHandle): reverse → reboot → 
 
 ## Printing stopped
 
-Recovery **→ 2 Services →** Print Spooler (or High-risk services). Spooler is disabled by design when HighRiskServices runs unless you opted to keep it in Quick Harden.
+Open Recovery **→ 2 Services →** Print Spooler (or High-risk services). The spooler is disabled by design when HighRiskServices runs, unless you chose to keep it during Quick Harden.
 
 ## Cannot RDP or use remote tools
 
-Firewall Apply locks remote groups on purpose. Recovery **→ 3 Network →** Remote access. Opening remote paths increases attack surface - lock again when idle.
+Firewall Apply locks remote groups on purpose. Open Recovery **→ 3 Network →** Remote access. Opening remote paths increases attack surface; lock them again when you are idle.
 
 ## Will Undo put everything back?
 
-**No.** Undo only restores tracked services and firewall groups from `Bastion-LastApply.json` when present. It does not reinstall Appx/OneDrive, does not restore prior DNS, and does not clear browser enterprise policies.
+**No.** Undo restores tracked services, firewall groups, an encrypted DNS snapshot (when a DNS Apply stored one), and RDP host prior (when RdpHostLock ran). It does not reinstall Appx/OneDrive and does not clear browser enterprise policies (use Recovery browser **Default**). DNS restore is best-effort if adapters changed.
 
 ## Where do I get help?
 
-- In-app Help: menu **11**  
-- This wiki  
-- Product site support: [operationlockedin.com/support](https://www.operationlockedin.com/support)  
-- [Discussions](https://github.com/jjames06/bastion-hardening/discussions)  
-- Bugs: [Issues](https://github.com/jjames06/bastion-hardening/issues)  
-- Security: [SECURITY.md](https://github.com/jjames06/bastion-hardening/blob/main/SECURITY.md) (do not post full exploit details publicly for new vulns)
+Use the path that matches your situation:
+
+| Situation | Where to go |
+|-----------|-------------|
+| Something broke after Apply (printing, network, games, browsers) | Site [Bastion Help](https://www.operationlockedin.com/bastion/help) (works from a phone) and [Recovery cookbook](Recovery-cookbook); in-app Recovery menu **9** when Bastion still starts |
+| First install path | Site [Quick start](https://www.operationlockedin.com/bastion/docs/quick-start) and [Download](https://www.operationlockedin.com/bastion/download) |
+| Live paths on your machine | In-app Help (main menu **11**) |
+| Reproducible bug or crash | [GitHub Issues](https://github.com/jjames06/bastion-hardening/issues) (include Windows version, Bastion version, menu path, log lines) |
+| Game / StrictHandle report | [Issue #18](https://github.com/jjames06/bastion-hardening/issues/18) or [Discussions #23](https://github.com/jjames06/bastion-hardening/discussions/23) |
+| General questions | [Discussions](https://github.com/jjames06/bastion-hardening/discussions) or site [Support](https://www.operationlockedin.com/support) (tagged email) |
+| Security vulnerability | [SECURITY.md](https://github.com/jjames06/bastion-hardening/blob/main/SECURITY.md) (prefer private reporting; do not post full exploit details publicly for new issues) |
+
+Handbook pages also live in this wiki and on the product site under `/bastion/docs/*`.
 
 ## What license is Bastion under?
 
@@ -82,7 +90,7 @@ Firewall Apply locks remote groups on purpose. Recovery **→ 3 Network →** Re
 
 **Honest limit:** GPLv3 does **not** ban selling software. It bans taking Bastion, making closed proprietary changes, and selling that **without** releasing source under GPLv3. Closed proprietary forks of Bastion are not allowed for distributed modified works.
 
-Older release zips that still contain an MIT `LICENSE` file remain under the terms in those artifacts. Current `main` and **v15.7+** use GPLv3.
+Older release zips that still contain an MIT `LICENSE` file remain under the terms in those artifacts. Current `main` and **v15.7+** (including **v15.8**) use GPLv3.
 
 ## Can I contribute?
 
